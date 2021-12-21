@@ -1,0 +1,4 @@
+--swiftversion 5.5
+--indent 4
+--maxwidth 120
+--disable trailingCommas
