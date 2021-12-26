@@ -40,4 +40,21 @@ final class ImageShelfTests: XCTestCase {
         _ = try await shelf.image(at: url)
         XCTAssertEqual(calls, 2)
     }
+
+    @MainActor
+    func testTwoReadersShareOneRequest() async throws {
+        let url = try XCTUnwrap(Artwork.collection.first?.imageURL)
+        var calls = 0
+        let data = sample()
+        let shelf = ImageShelf { _ in
+            calls += 1
+            await Task.yield()
+            return data
+        }
+        async let first = shelf.image(at: url)
+        async let second = shelf.image(at: url)
+        let (left, right) = try await (first, second)
+        XCTAssertTrue(left === right)
+        XCTAssertEqual(calls, 1)
+    }
 }
