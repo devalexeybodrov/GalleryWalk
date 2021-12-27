@@ -12,6 +12,7 @@
 		621928B52892F2BA904FB1BE /* ImageShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AEB24E5B9A425A804958AE /* ImageShelf.swift */; };
 		7F71359C49A10853EB257424 /* GalleryController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FC19D7BCAC10897A4094CCC /* GalleryController.swift */; };
 		912F7CC8DBCD28945FF52841 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B4413535AF3A2D9AD8B5439 /* AppDelegate.swift */; };
+		CAFAEF7B630165F86B453B11 /* ImageFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB40EBF3A8D1F28D0A338D02 /* ImageFiles.swift */; };
 		F480CAD287FC721438B5B8DE /* ArtworkCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C972C0F072A19410B8F6BD88 /* ArtworkCell.swift */; };
 		F73AA2F3D40F0B8CC2CD4F06 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31DA04A23DF482EFFAD950BD /* Artwork.swift */; };
 /* End PBXBuildFile section */
@@ -34,6 +35,7 @@
 		80DFA72EEC6288FF77DA8410 /* GalleryWalk.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GalleryWalk.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9AEB24E5B9A425A804958AE /* ImageShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageShelf.swift; sourceTree = "<group>"; };
 		C972C0F072A19410B8F6BD88 /* ArtworkCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkCell.swift; sourceTree = "<group>"; };
+		CB40EBF3A8D1F28D0A338D02 /* ImageFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFiles.swift; sourceTree = "<group>"; };
 		CEF988362ABF0609761827CF /* ImageShelfTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageShelfTests.swift; sourceTree = "<group>"; };
 		E34EC955C64CC4E090FDB721 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F930112950FFEC2B01F0C544 /* GalleryWalkTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GalleryWalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -64,6 +66,7 @@
 				31DA04A23DF482EFFAD950BD /* Artwork.swift */,
 				C972C0F072A19410B8F6BD88 /* ArtworkCell.swift */,
 				1FC19D7BCAC10897A4094CCC /* GalleryController.swift */,
+				CB40EBF3A8D1F28D0A338D02 /* ImageFiles.swift */,
 				A9AEB24E5B9A425A804958AE /* ImageShelf.swift */,
 				E34EC955C64CC4E090FDB721 /* Info.plist */,
 				1FA164600F2CAAFD719104DB /* Museum.swift */,
@@ -158,6 +161,7 @@
 				F73AA2F3D40F0B8CC2CD4F06 /* Artwork.swift in Sources */,
 				F480CAD287FC721438B5B8DE /* ArtworkCell.swift in Sources */,
 				7F71359C49A10853EB257424 /* GalleryController.swift in Sources */,
+				CAFAEF7B630165F86B453B11 /* ImageFiles.swift in Sources */,
 				621928B52892F2BA904FB1BE /* ImageShelf.swift in Sources */,
 				4FA349FA364A7EA48CF03509 /* Museum.swift in Sources */,
 			);

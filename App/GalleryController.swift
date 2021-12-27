@@ -1,7 +1,7 @@
 import UIKit
 
 final class GalleryController: UITableViewController {
-    private let shelf = ImageShelf()
+    private let shelf = ImageShelf(files: ImageFiles.cache())
     private let works = Artwork.collection
 
     override func viewDidLoad() {
