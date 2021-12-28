@@ -57,4 +57,35 @@ final class ImageShelfTests: XCTestCase {
         XCTAssertTrue(left === right)
         XCTAssertEqual(calls, 1)
     }
+
+    @MainActor
+    func testBrokenFileIsReplacedAndNextLaunchWorksOffline() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = try XCTUnwrap(Artwork.collection.first?.imageURL)
+        let files = ImageFiles(folder: folder)
+        await files.save(Data([1, 2, 3]), for: url)
+        let expected = sample()
+        let shelf = ImageShelf(files: files) { _ in expected }
+        _ = try await shelf.image(at: url)
+        let saved = await files.read(url)
+        XCTAssertEqual(saved, expected)
+        let reopened = ImageShelf(files: ImageFiles(folder: folder)) { _ in
+            throw URLError(.notConnectedToInternet)
+        }
+        let image = try await reopened.image(at: url)
+        XCTAssertGreaterThan(image.size.width, 0)
+    }
+
+    func testDifferentURLsWithTheSameFilenameStaySeparate() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let files = ImageFiles(folder: folder)
+        let first = try XCTUnwrap(URL(string: "https://example.org/a/wave.jpg"))
+        let second = try XCTUnwrap(URL(string: "https://example.org/b/wave.jpg"))
+        await files.save(Data([1]), for: first)
+        await files.save(Data([2]), for: second)
+        let original = await files.read(first)
+        XCTAssertEqual(original, Data([1]))
+    }
 }
