@@ -8,13 +8,21 @@ final class GalleryController: UITableViewController {
         super.viewDidLoad()
         title = "Gallery Walk"
         tableView.separatorStyle = .none
+        let credit = UILabel(frame: CGRect(x: 0, y: 0, width: 0, height: 55))
+        credit.text = "The Metropolitan Museum of Art · Open Access"
+        credit.font = .preferredFont(forTextStyle: .footnote)
+        credit.textAlignment = .center
+        credit.textColor = .secondaryLabel
+        credit.adjustsFontSizeToFitWidth = true
+        tableView.tableFooterView = credit
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 325
         tableView.register(ArtworkCell.self, forCellReuseIdentifier: ArtworkCell.identifier)
     }
 
-    override func tableView(_: UITableView, titleForFooterInSection _: Int) -> String? {
-        "The Metropolitan Museum of Art · Open Access"
+    override func tableView(_: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let detail = PictureController(work: works[indexPath.row], shelf: shelf)
+        navigationController?.pushViewController(detail, animated: true)
     }
 
     override func tableView(_: UITableView, numberOfRowsInSection _: Int) -> Int {
