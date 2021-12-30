@@ -88,4 +88,22 @@ final class ImageShelfTests: XCTestCase {
         let original = await files.read(first)
         XCTAssertEqual(original, Data([1]))
     }
+
+    @MainActor
+    func testCancellingOneReaderDoesNotCancelTheDownload() async throws {
+        let url = try XCTUnwrap(Artwork.collection.first?.imageURL)
+        let data = sample()
+        var calls = 0
+        let shelf = ImageShelf { _ in
+            try Task.checkCancellation()
+            calls += 1
+            return data
+        }
+        let cell = Task { try await shelf.image(at: url) }
+        cell.cancel()
+        let detail = try await shelf.image(at: url)
+        _ = try? await cell.value
+        XCTAssertGreaterThan(detail.size.width, 0)
+        XCTAssertEqual(calls, 1)
+    }
 }
