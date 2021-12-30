@@ -71,7 +71,7 @@ final class ArtworkCell: UITableViewCell {
                 self?.message.text = nil
             } catch {
                 guard !Task.isCancelled else { return }
-                self?.message.text = "Couldn’t load this image"
+                self?.message.text = "Tap to try again"
             }
         }
     }
